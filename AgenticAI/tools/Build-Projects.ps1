@@ -157,7 +157,7 @@ foreach ($project in $projects) {
     WriteProjectPage "$($project.slug).html" ($projectTitles[$project.slug] + ' | Louiery Sincioco') $project.description $content $project.slug
 }
 $mapPath = Join-Path $siteRoot 'sitemap.xml'
-$sitemap = Get-Content -LiteralPath $mapPath -Raw
+$sitemap = (Get-Content -LiteralPath $mapPath -Raw).Replace("`r`n", "`n")
 $sitemap = $sitemap -replace '(?s)\s*<url><loc>https://sincioco.com/AgenticAI/.*?</url>', ''
 $urls = @('<url><loc>https://sincioco.com/AgenticAI/</loc><lastmod>2026-10-05</lastmod></url>')
 $urls += $order | ForEach-Object { "<url><loc>https://sincioco.com/AgenticAI/$_</loc><lastmod>2026-10-05</lastmod></url>" }

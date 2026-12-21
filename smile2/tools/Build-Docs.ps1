@@ -110,7 +110,7 @@ $searchJson = ConvertTo-Json -InputObject @($search.ToArray()) -Depth 8 -Compres
 Set-Content -LiteralPath (Join-Path $site 'search-index.js') -Value "window.SMILE_SEARCH = $searchJson;" -Encoding utf8
 $urls = foreach ($id in $order) { '<url><loc>https://sincioco.com/smile2/{0}</loc><lastmod>2026-10-05</lastmod></url>' -f $(if ($id -ne 'index') { $id }) }
 $mapPath = Join-Path $root 'sitemap.xml'
-$sitemap = Get-Content -LiteralPath $mapPath -Raw
+$sitemap = (Get-Content -LiteralPath $mapPath -Raw).Replace("`r`n", "`n")
 $sitemap = $sitemap -replace '(?s)\s*<url><loc>https://sincioco.com/smile2/.*?</url>',''
 $sitemap = $sitemap -replace '</urlset>',(($urls -join "`n  ")+"`n</urlset>")
 Set-Content -LiteralPath $mapPath -Value $sitemap.TrimEnd() -Encoding utf8
