@@ -1,0 +1,34 @@
+// Share the public page URL, even during local preview. Each cut keeps its YouTube URL.
+(() => {
+  'use strict';
+  const page = document.querySelector('link[rel="canonical"]').href;
+  const share = document.querySelector('.share');
+  const notice = document.querySelector('.notice');
+  let hideNotice;
+  async function copy(url, message) {
+    try {
+      await navigator.clipboard.writeText(url);
+      clearTimeout(hideNotice);
+      notice.textContent = message;
+      hideNotice = setTimeout(() => { notice.textContent = ''; }, 2400);
+    } catch {
+      window.prompt('Copy this link', url);
+    }
+  }
+
+  for (const link of document.querySelectorAll('.edition')) {
+    const title = link.closest('article')?.querySelector('h2 img').alt
+      ?? document.querySelector('h1').textContent;
+    const label = 'Copy YouTube link for ' + title + ' · ' + link.querySelector('span').textContent;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'copy';
+    button.title = label;
+    button.setAttribute('aria-label', label);
+    button.append(share.querySelector('svg').cloneNode(true));
+    button.addEventListener('click', () => copy(link.href, 'YouTube link copied'));
+    link.after(button);
+  }
+  share.addEventListener('click', () => copy(page, 'Page link copied'));
+  share.hidden = false;
+})();

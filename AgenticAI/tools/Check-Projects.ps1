@@ -43,7 +43,7 @@ function Resolve-LocalTarget([string]$Page, [string]$Value) {
     return $target
 }
 
-$pages = @(foreach ($folder in @('', 'Resume', 'Military', 'smile2', 'AgenticAI')) {
+$pages = @(foreach ($folder in @('', 'Resume', 'Military', 'smile2', 'AgenticAI', 'AIDramas')) {
     Get-ChildItem -LiteralPath (Join-Path $siteRoot $folder) -Filter '*.html' -File
 })
 $projectPages = @($pages | Where-Object DirectoryName -EQ $projectsRoot)

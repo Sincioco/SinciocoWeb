@@ -77,6 +77,11 @@ retiring only the old reader shell after old tabs close normally.
 - `Index.html`, `Resume/`, and `Military/` contain the main personal-site pages.
 - `CSS/site.css` owns the shared design, header, navigation, and footer.
 - `Images/` and page-specific image folders hold local artwork and photographs.
+- [AI Dramas](https://sincioco.com/AIDramas/) is the visual board. Each film
+  has a separate HTML page with English and Tagalog summaries. Keep the YouTube
+  links on the board and the corresponding film page in sync. The artwork is
+  local. Videos play on YouTube. `AIDramas/films.css` styles the collection,
+  studio and diary. `AIDramas/films.js` adds copy buttons to the static links.
 - `AgenticAI/` contains the Agentic AI Projects sub-site, six repository README
   snapshots, their local pictures, and its generation/validation scripts.
 - `smile2/` contains the SMILE 2.0 learning site, content, source examples, and
@@ -86,7 +91,7 @@ retiring only the old reader shell after old tabs close normally.
   breadcrumbs for both generated sub-sites. Parent-page metadata stays in its HTML.
 - `tools/Check-SEO.ps1` validates metadata and indexability across sitemap routes.
 - `tools/Update-AssetVersions.ps1` owns content-derived local asset URLs in the
-  21 sitemap HTML pages; both sub-site builders run it after generation.
+  24 sitemap HTML pages; both sub-site builders run it after generation.
 - `Web.config` owns HTTP cache policy; `tools/Test-AssetCaching.ps1` covers the
   reported stale-asset bug and optional served-header/conditional-response checks.
 
@@ -135,7 +140,7 @@ Asset versions are generated from the first 16 lowercase hexadecimal characters
 of each file's SHA-256 hash. The updater covers local CSS, JavaScript, images,
 favicons, and full-size image links in sitemap HTML, preserving other query
 parameters and fragments. Changed bytes produce a new `v` value; timestamps alone
-do not. The current site has 134 referenced local assets across 21 HTML pages.
+do not. The current site has 147 referenced local assets across 24 HTML pages.
 
 Both page builders update versions automatically. After a standalone asset edit,
 run the updater and its read-only check before publishing; no manual version bump

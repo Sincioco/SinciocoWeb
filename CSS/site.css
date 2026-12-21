@@ -250,3 +250,9 @@ li + li { margin-top:.5rem; }
   .primary-nav { gap:3px 16px; }
   .primary-nav .nav-separator { display:none; }
 }
+@media(max-width:495px) {
+  html { scroll-padding-top:148px; }
+  .primary-nav { display:grid; grid-template-columns:repeat(3,auto); justify-content:space-between; justify-items:start; gap:0 8px; }
+  .primary-nav a:nth-of-type(3n) { justify-self:end; }
+  .primary-nav a:nth-of-type(3n + 2) { justify-self:center; }
+}

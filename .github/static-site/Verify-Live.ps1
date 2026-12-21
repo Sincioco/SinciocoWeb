@@ -79,7 +79,7 @@ try {
     }
     $client = New-VerificationClient
     $firstClient = New-VerificationClient -AllowAutoRedirect $false
-    $paths = @('/', '/Index.html', '/Projects', '/Projects/', '/Projects/Index.html', '/AgenticAI/Index.html', '/Military/Index.html', '/Resume/Index.html', '/smile2/Index.html')
+    $paths = @('/', '/Index.html', '/Projects', '/Projects/', '/Projects/Index.html', '/AgenticAI/Index.html', '/AIDramas/Index.html', '/Military/Index.html', '/Resume/Index.html', '/smile2/Index.html')
     $paths += @(Get-ChildItem -LiteralPath $stageRoot -Recurse -File | Where-Object { $_.Extension -eq '.html' } | ForEach-Object { '/' + $_.FullName.Substring($stageRoot.Length + 1).Replace('\','/') })
     foreach ($path in @($paths | Select-Object -Unique)) {
         $url = $MainBase + $path
@@ -89,7 +89,7 @@ try {
         }
     }
     foreach ($origin in $origins) {
-        foreach ($folder in @('/AgenticAI','/Military','/Resume','/smile2')) {
+        foreach ($folder in @('/AgenticAI','/AIDramas','/Military','/Resume','/smile2')) {
             $url = $origin + $folder
             Add-LiveCheck 'canonical-folder-slash' $url {
                 $first = Get-VerificationResponse -Client $firstClient -Uri $url -Method HEAD

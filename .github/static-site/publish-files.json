@@ -66,6 +66,56 @@
   },
   {
     "source": "main",
+    "path": "AIDramas/Index.html",
+    "deployed": "AIDramas/index.html"
+  },
+  {
+    "source": "main",
+    "path": "AIDramas/daniel.jpg",
+    "deployed": "AIDramas/daniel.jpg"
+  },
+  {
+    "source": "main",
+    "path": "AIDramas/films.css",
+    "deployed": "AIDramas/films.css"
+  },
+  {
+    "source": "main",
+    "path": "AIDramas/films.js",
+    "deployed": "AIDramas/films.js"
+  },
+  {
+    "source": "main",
+    "path": "AIDramas/in-his-handwriting.html",
+    "deployed": "AIDramas/in-his-handwriting.html"
+  },
+  {
+    "source": "main",
+    "path": "AIDramas/in-his-handwriting.jpg",
+    "deployed": "AIDramas/in-his-handwriting.jpg"
+  },
+  {
+    "source": "main",
+    "path": "AIDramas/mia.jpg",
+    "deployed": "AIDramas/mia.jpg"
+  },
+  {
+    "source": "main",
+    "path": "AIDramas/ramon.jpg",
+    "deployed": "AIDramas/ramon.jpg"
+  },
+  {
+    "source": "main",
+    "path": "AIDramas/two-beats-early.html",
+    "deployed": "AIDramas/two-beats-early.html"
+  },
+  {
+    "source": "main",
+    "path": "AIDramas/two-beats-early.jpg",
+    "deployed": "AIDramas/two-beats-early.jpg"
+  },
+  {
+    "source": "main",
     "path": "CSS/site.css",
     "deployed": "CSS/site.css"
   },

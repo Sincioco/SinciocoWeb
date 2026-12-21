@@ -104,11 +104,16 @@ class PublicationContractTests(unittest.TestCase):
 
     def test_exact_reviewed_main_only_allowlist(self):
         entries=json.loads((ROOT/'publish-files.json').read_text(encoding='utf-8-sig'))
-        self.assertEqual(len(entries),359)
+        self.assertEqual(len(entries),369)
         self.assertTrue(all(entry['source']=='main' for entry in entries))
         paths=[public_relative(entry['deployed']).as_posix() for entry in entries]
         self.assertEqual(len({p.casefold() for p in paths}),len(paths))
         self.assertNotIn('sitemap-sinstar.xml',paths)
+        self.assertEqual({p for p in paths if p.startswith('AIDramas/')},
+                         {'AIDramas/index.html','AIDramas/films.css','AIDramas/films.js',
+                          'AIDramas/in-his-handwriting.html','AIDramas/two-beats-early.html',
+                          'AIDramas/in-his-handwriting.jpg','AIDramas/two-beats-early.jpg',
+                          'AIDramas/daniel.jpg','AIDramas/mia.jpg','AIDramas/ramon.jpg'})
         self.assertEqual({p for p in paths if p.startswith('BookOne/')},
                          {'BookOne/index.html','BookOne/sw.js','BookOne/retire-legacy-workers.js'})
         self.assertFalse(any(p.startswith('SinStar/') or p.casefold().startswith('sinstar/bookone/') for p in paths))
@@ -128,9 +133,10 @@ class PublicationContractTests(unittest.TestCase):
     def test_native_auto_preserves_final_canonical_contract(self):
         config=json.loads((ROOT/'site-config/staticwebapp.config.json').read_text(encoding='utf-8-sig'))
         self.assertEqual(config.get('trailingSlash'),'auto')
-        self.assertEqual(len(config['routes']),144)
+        self.assertEqual(len(config['routes']),145)
         paths={rule['route'] for rule in config['routes']}
-        self.assertTrue(paths.isdisjoint({'/AgenticAI','/Military','/Resume','/smile2'}))
+        self.assertTrue(paths.isdisjoint({'/AgenticAI','/AIDramas','/Military','/Resume','/smile2'}))
+        self.assertIn({'route':'/AIDramas/Index.html','redirect':'/AIDramas/','statusCode':301},config['routes'])
         self.assertNotIn('navigationFallback',config)
         self.assertFalse(any('*' in path for path in paths))
         self.assertTrue(paths.isdisjoint({'/SinStar/BookOne','/SinStar/BookOne/'}))
@@ -161,7 +167,7 @@ class PublicationContractTests(unittest.TestCase):
         self.assertEqual(sorted(contract['wrappers'],key=lambda item:item['path']),
                          sorted(expected_wrappers,key=lambda item:item['path']))
         rules={rule['route']:rule for rule in config['routes']}
-        self.assertEqual(len(rules),144)
+        self.assertEqual(len(rules),145)
         self.assertEqual(rules['/SinStar/BookOne/index.html'],
                          {'route':'/SinStar/BookOne/index.html','rewrite':'/BookOne/index.html'})
         self.assertEqual(rules['/sinstar/novel/index.html'],

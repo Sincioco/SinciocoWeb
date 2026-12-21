@@ -40,7 +40,7 @@ try {
     if (@($contract.azure_origins).Count -ne 2 -or @($contract.azure_origins) -cnotcontains 'https://sincioco.com' -or @($contract.azure_origins) -cnotcontains 'https://www.sincioco.com') { throw 'Unexpected intended custom-domain origins.' }
     $sitemap = Read-VerificationXml ([IO.File]::ReadAllBytes((Join-Path $siteRoot 'sitemap.xml')))
     $locations = @($sitemap.SelectNodes('/*[local-name()="urlset"]/*[local-name()="url"]/*[local-name()="loc"]') | ForEach-Object { $_.InnerText })
-    if ($locations.Count -ne 21 -or @($locations | Select-Object -Unique).Count -ne 21) { throw 'Main sitemap must contain exactly 21 unique canonical pages.' }
+    if ($locations.Count -ne 24 -or @($locations | Select-Object -Unique).Count -ne 24) { throw 'Main sitemap must contain exactly 24 unique canonical pages.' }
     $checks = @()
     foreach ($location in $locations) {
         $uri = [Uri]$location
