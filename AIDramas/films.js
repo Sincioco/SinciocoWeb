@@ -5,14 +5,14 @@
   const share = document.querySelector('.share');
   const notice = document.querySelector('.notice');
   let hideNotice;
-  async function copy(url, message) {
+  async function copy(text, message, fallback = 'Copy this link') {
     try {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(text);
       clearTimeout(hideNotice);
       notice.textContent = message;
       hideNotice = setTimeout(() => { notice.textContent = ''; }, 2400);
     } catch {
-      window.prompt('Copy this link', url);
+      window.prompt(fallback, text);
     }
   }
 
@@ -36,4 +36,16 @@
     copy(page + tab, 'Page link copied');
   });
   share.hidden = false;
+
+  const messenger = document.querySelector('.messenger');
+  const story = document.getElementById('let-them-come');
+  const video = story?.closest('article').querySelector('.short-links a');
+  if (messenger && video) {
+    // Keep the video first so Messenger can use its thumbnail.
+    const text = 'Watch “' + story.textContent.trim() + '” ' + video.href +
+      '  •  See all Bible Stories at ' + page + '#bible-stories';
+    messenger.addEventListener('click', () =>
+      copy(text, 'Copied! Paste into Messenger.', 'Copy this message and paste it into Messenger'));
+    messenger.hidden = false;
+  }
 })();
