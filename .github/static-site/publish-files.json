@@ -136,6 +136,11 @@
   },
   {
     "source": "main",
+    "path": "AIDramas/six-stone-jars.jpg",
+    "deployed": "AIDramas/six-stone-jars.jpg"
+  },
+  {
+    "source": "main",
     "path": "AIDramas/the-little-girl-who-woke-up.jpg",
     "deployed": "AIDramas/the-little-girl-who-woke-up.jpg"
   },
