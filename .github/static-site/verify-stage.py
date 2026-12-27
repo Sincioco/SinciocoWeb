@@ -284,11 +284,11 @@ locations = [node.text or '' for node in ET.parse(root / 'sitemap.xml').findall(
 # Native auto supplies folder slashes and extensionless final HTML URLs.
 if config.get('trailingSlash') != 'auto':
     fail('Azure native trailingSlash:auto is required for final canonical URLs')
-for folder in ('/AgenticAI', '/AIDramas', '/Military', '/Resume', '/smile2'):
+for folder in ('/AgenticAI', '/AIDramas', '/BibleStories', '/Military', '/Resume', '/smile2'):
     if folder in rules:
         fail('Bare-folder routes must use native auto normalization', route=folder)
-if len(locations) != 26 or len(set(locations)) != 26:
-    fail('Main sitemap must contain 26 unique canonical pages')
+if len(locations) != 27 or len(set(locations)) != 27:
+    fail('Main sitemap must contain 27 unique canonical pages')
 canonical_files_checked = 0
 canonical_file_paths = set()
 for location in locations:

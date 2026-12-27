@@ -1,18 +1,16 @@
 // Share the public page URL, even during local preview. Each cut keeps its YouTube URL.
 (() => {
   'use strict';
-  const page = document.querySelector('link[rel="canonical"]').href;
-  const share = document.querySelector('.share');
   const notice = document.querySelector('.notice');
   let hideNotice;
-  async function copy(text, message, fallback = 'Copy this link') {
+  async function copy(text, message) {
     try {
       await navigator.clipboard.writeText(text);
       clearTimeout(hideNotice);
       notice.textContent = message;
       hideNotice = setTimeout(() => { notice.textContent = ''; }, 2400);
     } catch {
-      window.prompt(fallback, text);
+      window.prompt('Copy this link', text);
     }
   }
 
@@ -26,26 +24,15 @@
     button.className = 'copy';
     button.title = label;
     button.setAttribute('aria-label', label);
-    button.append(share.querySelector('svg').cloneNode(true));
+    button.innerHTML = '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9.5 14.5a5 5 0 0 0 7.1 0l4-4a5 5 0 0 0-7.1-7.1l-2.1 2.1M14.5 9.5a5 5 0 0 0-7.1 0l-4 4a5 5 0 0 0 7.1 7.1l2.1-2.1"/></svg>';
     button.addEventListener('click', () => copy(link.href, 'YouTube link copied'));
     link.after(button);
   }
-  share.addEventListener('click', () => {
-    const selected = document.querySelector('.collections [aria-selected="true"]');
-    const tab = selected?.hash === location.hash ? location.hash : '';
-    copy(page + tab, 'Page link copied');
-  });
-  share.hidden = false;
 
-  const messenger = document.querySelector('.messenger');
-  const story = document.getElementById('let-them-come');
-  const video = story?.closest('article').querySelector('.short-links a');
-  if (messenger && video) {
-    // Keep the video first so Messenger can use its thumbnail.
-    const text = 'Watch “' + story.textContent.trim() + '” ' + video.href +
-      '  •  See all Bible Stories at ' + page + '#bible-stories';
-    messenger.addEventListener('click', () =>
-      copy(text, 'Copied! Paste into Messenger.', 'Copy this message and paste it into Messenger'));
-    messenger.hidden = false;
+  const share = document.querySelector('.share');
+  if (share) {
+    const page = document.querySelector('link[rel="canonical"]').href;
+    share.addEventListener('click', () => copy(page, 'Story link copied'));
+    share.hidden = false;
   }
 })();

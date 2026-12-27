@@ -172,7 +172,7 @@ foreach ($location in $locations) {
 }
 
 # Compare only the published page directories; source snapshots and tooling are not public routes.
-foreach ($folder in @('', 'Resume', 'Military', 'smile2', 'AgenticAI', 'AIDramas')) {
+foreach ($folder in @('', 'Resume', 'Military', 'smile2', 'AgenticAI', 'AIDramas', 'BibleStories')) {
     foreach ($file in Get-ChildItem -LiteralPath (Join-Path $siteRoot $folder) -Filter '*.html' -File) {
         if (!$mappedFiles.Contains($file.FullName)) {
             $failures.Add("Published page is absent from sitemap.xml: $([IO.Path]::GetRelativePath($siteRoot, $file.FullName))")

@@ -1,8 +1,27 @@
 // The static page and its YouTube links also work without scripting.
 (() => {
   'use strict';
-  const tabs = [...document.querySelectorAll('.collections a')];
-  const format = document.querySelector('.collection-format');
+  // Keep links shared before the collections were separated working.
+  if (document.getElementById('original-stories')) {
+    function openBibleStories() {
+      if (location.hash === '#bible-stories' || new URLSearchParams(location.search).get('share') === 'let-them-come') {
+        location.replace('../BibleStories/');
+      }
+    }
+    openBibleStories();
+    window.addEventListener('hashchange', openBibleStories);
+  }
+
+  // The header and controls can wrap as the viewport or text size changes.
+  const grid = document.querySelector('.shorts');
+  if (grid && 'ResizeObserver' in window) {
+    const measure = () => grid.style.setProperty('--grid-top', grid.offsetTop + 'px');
+    const observer = new ResizeObserver(measure);
+    observer.observe(document.querySelector('.site-header'));
+    observer.observe(document.querySelector('.board-head'));
+    measure();
+  }
+
   let player;
   let hoverTimer;
 
@@ -15,47 +34,6 @@
       player = null;
     }
   }
-
-  function selectTab() {
-    stop();
-    const active = tabs.find(tab => tab.hash === location.hash) || tabs[0];
-    for (const tab of tabs) {
-      const selected = tab === active;
-      tab.setAttribute('aria-selected', selected);
-      tab.tabIndex = selected ? 0 : -1;
-      document.querySelector(tab.hash).hidden = !selected;
-    }
-    format.textContent = active === tabs[0] ? 'English · Vertical' : 'English & Tagalog';
-  }
-
-  function activate(tab) {
-    if (location.hash !== tab.hash) history.pushState(null, '', tab.hash);
-    selectTab();
-    tab.focus({ preventScroll: true });
-  }
-
-  document.querySelector('.collections').setAttribute('role', 'tablist');
-  for (const tab of tabs) {
-    const panel = document.querySelector(tab.hash);
-    tab.setAttribute('role', 'tab');
-    tab.setAttribute('aria-controls', panel.id);
-    panel.setAttribute('role', 'tabpanel');
-    tab.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      activate(tab);
-    });
-    tab.addEventListener('keydown', event => {
-      const keys = { ArrowLeft: -1, ArrowRight: 1, Home: 0, End: 0, ' ': 0 };
-      if (!(event.key in keys)) return;
-      event.preventDefault();
-      const index = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1
-        : (tabs.indexOf(tab) + keys[event.key] + tabs.length) % tabs.length;
-      activate(tabs[index]);
-    });
-  }
-  window.addEventListener('hashchange', selectTab);
-  selectTab();
 
   // Load just one player, on demand. A click or tap keeps it open with controls.
   if (!/^https?:$/.test(location.protocol)) return;
@@ -81,6 +59,13 @@
     poster.after(player);
     visibility.observe(player);
     if (!preview && keyboard) player.focus({ preventScroll: true });
+    if (!preview && poster.closest('.short') &&
+        getComputedStyle(document.querySelector('.site-header')).position === 'static') {
+      const box = player.getBoundingClientRect();
+      // Center the player, keeping its bottom controls visible on shorter phones.
+      const space = innerHeight - box.height;
+      window.scrollBy({ top:box.top - Math.min(space, space / 2), behavior:'instant' });
+    }
   }
 
   for (const screen of document.querySelectorAll('.screen')) {

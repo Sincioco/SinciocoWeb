@@ -77,15 +77,20 @@ retiring only the old reader shell after old tabs close normally.
 - `Index.html`, `Resume/`, and `Military/` contain the main personal-site pages.
 - `CSS/site.css` owns the shared design, header, navigation, and footer.
 - `Images/` and page-specific image folders hold local artwork and photographs.
-- [AI Dramas](https://sincioco.com/AIDramas/) opens with Bible Stories. The
-  [Original Stories](https://sincioco.com/AIDramas/#original-stories) tab links
-  to the four film pages with English and Tagalog summaries. Keep the board's
-  film and commentary links in sync with the story pages. Use the public
-  SinStoriesPH listings to confirm releases before adding a local cover.
-  `AIDramas/collection.js` manages the tabs and the single on-demand YouTube
-  player. Hover previews are muted. Taps and clicks request sound, and direct
-  YouTube links remain available. `films.css` styles the board and story
-  pages. `films.js` handles copying links to videos, stories and tabs.
+- [Bible Stories](https://sincioco.com/BibleStories/) lists public English
+  Shorts, newest first. Keep the Let Them Come poster as the shared preview.
+  The grid fits intact vertical posters and hover players to the available
+  height. On portrait phones they span the full screen width. Each synopsis
+  has a direct YouTube link and a copy icon.
+- [AI Dramas](https://sincioco.com/AIDramas/) contains the original films,
+  their English and Tagalog editions, and commentary. Keep the film pages
+  and the collection in sync. Confirm releases on SinStoriesPH before adding
+  local covers. Videos stay on YouTube. Use one local cover per new release.
+  Both collections share the existing artwork and player assets in
+  `AIDramas/`. The script `collection.js` handles playback and old Bible
+  Stories links. Hover previews are muted. Taps and clicks request sound.
+  The file `films.css` styles both collections and the original film pages.
+  The script `films.js` copies YouTube links and original film page URLs.
 - `AgenticAI/` contains the Agentic AI Projects sub-site, six repository README
   snapshots, their local pictures, and its generation/validation scripts.
 - `smile2/` contains the SMILE 2.0 learning site, content, source examples, and

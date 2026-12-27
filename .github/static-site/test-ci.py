@@ -120,7 +120,8 @@ class PublicationContractTests(unittest.TestCase):
                           'AIDramas/in-his-handwriting.html','AIDramas/two-beats-early.html',
                           'AIDramas/in-his-handwriting.jpg','AIDramas/two-beats-early.jpg',
                           'AIDramas/daniel.jpg','AIDramas/mia.jpg','AIDramas/ramon.jpg'})
-        self.assertEqual({p for p in paths if p.startswith('BibleStories/')}, {'BibleStories/index.html'})
+        self.assertEqual([entry for entry in entries if entry['deployed'].startswith('BibleStories/')],
+                         [{'source':'main','path':'BibleStories/Index.html','deployed':'BibleStories/index.html'}])
         self.assertEqual({p for p in paths if p.startswith('BookOne/')},
                          {'BookOne/index.html','BookOne/sw.js','BookOne/retire-legacy-workers.js'})
         self.assertFalse(any(p.startswith('SinStar/') or p.casefold().startswith('sinstar/bookone/') for p in paths))
@@ -137,12 +138,13 @@ class PublicationContractTests(unittest.TestCase):
                                  for extension in ('docx','pdf')])
         self.assertEqual(json.loads((ROOT/'sources.json').read_text()),{'main':'../..'})
 
-    def test_ai_dramas_early_share_image(self):
+    def test_bible_stories_early_share_image(self):
         # Keep the poster readable even when a client only takes a short HTML prefix.
         folder = ROOT.parents[1] / 'AIDramas'
-        prefix = (folder / 'Index.html').read_bytes()[:1024].decode('utf-8', errors='ignore')
+        prefix = (ROOT.parents[1] / 'BibleStories/Index.html').read_bytes()[:1024].decode('utf-8', errors='ignore')
         tags = dict(re.findall(r'<meta property="(og:[^"]+)" content="([^"]+)">', prefix))
         poster = folder / 'let-them-come-share.jpg'
+        self.assertEqual(tags.get('og:url'), 'https://sincioco.com/BibleStories/')
         self.assertEqual(tags.get('og:image'), 'https://sincioco.com/AIDramas/' + poster.name)
         self.assertTrue(tags.get('og:title') and tags.get('og:description'))
         self.assertEqual(tags.get('og:image:type'), 'image/jpeg')
@@ -150,20 +152,24 @@ class PublicationContractTests(unittest.TestCase):
         self.assertEqual(tags.get('og:image:height'), '1920')
         self.assertLess(poster.stat().st_size, (folder / 'let-them-come.jpg').stat().st_size)
 
-    def test_bible_stories_share_destination(self):
-        page = (ROOT.parents[1] / 'BibleStories/index.html').read_text(encoding='utf-8-sig')
-        tags = dict(re.findall(r'<meta property="(og:[^"]+)" content="([^"]+)">', page))
-        self.assertEqual(tags['og:url'], 'https://sincioco.com/BibleStories/')
-        self.assertEqual(tags['og:image'], 'https://sincioco.com/AIDramas/let-them-come-share.jpg')
-        self.assertIn('<meta http-equiv="refresh" content="0;url=/AIDramas/">', page)
-        self.assertIn('<a href="/AIDramas/">', page)
+    def test_bible_stories_and_ai_dramas_are_distinct_collections(self):
+        stories = (ROOT.parents[1] / 'BibleStories/Index.html').read_text(encoding='utf-8-sig')
+        dramas = (ROOT.parents[1] / 'AIDramas/Index.html').read_text(encoding='utf-8-sig')
+        self.assertNotRegex(stories, r'''(?i)<meta\b[^>]*http-equiv\s*=\s*["']?refresh\b''')
+        self.assertIn('<article class="short"', stories)
+        self.assertNotIn('<article class="film"', stories)
+        self.assertIn('<article class="film"', dramas)
+        self.assertNotIn('<article class="short"', dramas)
+        tags = dict(re.findall(r'<meta property="(og:[^"]+)" content="([^"]+)">', dramas))
+        self.assertEqual(tags['og:url'], 'https://sincioco.com/AIDramas/')
+        self.assertNotIn('let-them-come', tags['og:image'])
 
     def test_native_auto_preserves_final_canonical_contract(self):
         config=json.loads((ROOT/'site-config/staticwebapp.config.json').read_text(encoding='utf-8-sig'))
         self.assertEqual(config.get('trailingSlash'),'auto')
         self.assertEqual(len(config['routes']),145)
         paths={rule['route'] for rule in config['routes']}
-        self.assertTrue(paths.isdisjoint({'/AgenticAI','/AIDramas','/Military','/Resume','/smile2'}))
+        self.assertTrue(paths.isdisjoint({'/AgenticAI','/AIDramas','/BibleStories','/Military','/Resume','/smile2'}))
         self.assertIn({'route':'/AIDramas/Index.html','redirect':'/AIDramas/','statusCode':301},config['routes'])
         self.assertNotIn('navigationFallback',config)
         self.assertFalse(any('*' in path for path in paths))

@@ -43,7 +43,7 @@ function Resolve-LocalTarget([string]$Page, [string]$Value) {
     return $target
 }
 
-$pages = @(foreach ($folder in @('', 'Resume', 'Military', 'smile2', 'AgenticAI', 'AIDramas')) {
+$pages = @(foreach ($folder in @('', 'Resume', 'Military', 'smile2', 'AgenticAI', 'BibleStories', 'AIDramas')) {
     Get-ChildItem -LiteralPath (Join-Path $siteRoot $folder) -Filter '*.html' -File
 })
 $projectPages = @($pages | Where-Object DirectoryName -EQ $projectsRoot)
@@ -67,6 +67,9 @@ foreach ($page in $pages) {
     })
     if ($mainNav.Count -ne 1 -or ($mainNav -join '') -notmatch 'Military\s*</a>\s*<span\b[^>]*\bclass="nav-separator"[^>]*>\s*</span>\s*<a\b[^>]*>\s*Agentic AI Projects\s*</a>') {
         $failures.Add("${relative}: main navigation must place the separator directly between Military and Agentic AI Projects.")
+    }
+    if (($labels -join '|') -cnotlike '*|Agentic AI Projects|Bible Stories|AI Dramas|*') {
+        $failures.Add("${relative}: main navigation must place Bible Stories between Agentic AI Projects and AI Dramas.")
     }
     if ($labels -contains 'Smile 2.0') { $failures.Add("${relative}: Smile 2.0 must not appear in the primary navigation.") }
     foreach ($tag in [regex]::Matches($html, '(?s)<[a-zA-Z][^>]*>')) {

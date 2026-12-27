@@ -62,7 +62,7 @@ $videoScript
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"><div class="container nav-shell">
     <a class="brand" href="../">Louiery Sincioco<span>Software Architect</span></a>
-    <nav class="primary-nav" aria-label="Main"><a href="../">Home</a><a href="../Resume/">Resume</a><a href="../Military/">Military</a><span class="nav-separator" aria-hidden="true"></span><a href="./" aria-current="page">Agentic AI Projects</a><a href="../AIDramas/">AI Dramas</a><a class="nav-contact" href="mailto:louiery@sincioco.com">Let’s Talk</a></nav>
+    <nav class="primary-nav" aria-label="Main"><a href="../">Home</a><a href="../Resume/">Resume</a><a href="../Military/">Military</a><span class="nav-separator" aria-hidden="true"></span><a href="./" aria-current="page">Agentic AI Projects</a><a href="../BibleStories/">Bible Stories</a><a href="../AIDramas/">AI Dramas</a><a class="nav-contact" href="mailto:louiery@sincioco.com">Let’s Talk</a></nav>
   </div></header>
   <div class="projects-bar"><div class="container">$tabs</div></div>
   $content

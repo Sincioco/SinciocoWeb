@@ -15,8 +15,8 @@ foreach ($builder in @($docsBuild, $projectBuild)) {
     if ($before.Hash -ne $after.Hash) { throw "Repeated build changed the sitemap: $builder" }
     [xml]$sitemap = Get-Content -LiteralPath (Join-Path $siteRoot 'sitemap.xml') -Raw
     $urls = @($sitemap.urlset.url.loc)
-    if ($urls.Count -ne 26 -or @($urls | Select-Object -Unique).Count -ne 26) {
-        throw 'Expected exactly 26 unique sitemap entries after rebuilding either sub-site.'
+    if ($urls.Count -ne 27 -or @($urls | Select-Object -Unique).Count -ne 27) {
+        throw 'Expected exactly 27 unique sitemap entries after rebuilding either sub-site.'
     }
 }
-Write-Output 'PASS: repeated builds are stable; both sub-sites preserve all 26 sitemap entries.'
+Write-Output 'PASS: repeated builds are stable; both sub-sites preserve all 27 sitemap entries.'
