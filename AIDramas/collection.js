@@ -12,6 +12,27 @@
     window.addEventListener('hashchange', openBibleStories);
   }
 
+  // Use the same navigation in both layouts. Older browsers keep the full header.
+  const menu = document.getElementById('site-menu');
+  if (menu && 'popover' in menu) {
+    const toggle = document.querySelector('.nav-toggle');
+    const phone = matchMedia('(max-width:700px), (max-width:960px) and (max-height:530px)');
+    function syncMenu() {
+      menu.toggleAttribute('popover', phone.matches);
+      toggle.hidden = !phone.matches;
+    }
+    menu.addEventListener('beforetoggle', event => {
+      if (event.newState === 'open') {
+        menu.style.setProperty('--menu-top', toggle.getBoundingClientRect().bottom + 6 + 'px');
+      }
+    });
+    menu.addEventListener('click', event => {
+      if (menu.matches(':popover-open') && event.target.closest('a')) menu.hidePopover();
+    });
+    phone.addEventListener('change', syncMenu);
+    syncMenu();
+  }
+
   // The header and controls can wrap as the viewport or text size changes.
   const grid = document.querySelector('.shorts');
   if (grid && 'ResizeObserver' in window) {
@@ -91,6 +112,7 @@
   }
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && player) {
+      if (menu?.hasAttribute('popover') && menu.matches(':popover-open')) return;
       const poster = player.previousElementSibling;
       stop();
       poster.focus({ preventScroll: true });

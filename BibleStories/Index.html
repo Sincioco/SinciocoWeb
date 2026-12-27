@@ -26,9 +26,9 @@
   <link rel="icon" href="../favicon.ico?v=a1aa5d79b92311b2" type="image/x-icon">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=b731e184d7fd8df5">
   <link rel="stylesheet" href="../CSS/site.css?v=a15e8fbec83d2720">
-  <link rel="stylesheet" href="../AIDramas/films.css?v=b13835ba58fff5ae">
+  <link rel="stylesheet" href="../AIDramas/films.css?v=d5e01b687cf371e7">
   <script defer src="../AIDramas/films.js?v=c37380532b37edd1"></script>
-  <script defer src="../AIDramas/collection.js?v=2709a14b669ffe52"></script>
+  <script defer src="../AIDramas/collection.js?v=0a65ec0b68ec3841"></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -71,7 +71,7 @@
 </head>
 <body class="board bible">
   <a class="skip-link" href="#main">Skip to Content</a>
-  <header class="site-header"><div class="container nav-shell">
+  <header class="site-header" id="site-menu"><div class="container nav-shell">
     <a class="brand" href="../">Louiery Sincioco<span>Software Architect</span></a>
     <nav class="primary-nav" aria-label="Main"><a href="../">Home</a><a href="../Resume/">Resume</a><a href="../Military/">Military</a><span class="nav-separator" aria-hidden="true"></span><a href="../AgenticAI/">Agentic AI Projects</a><a href="./" aria-current="page">Bible Stories</a><a href="../AIDramas/">AI Dramas</a><a class="nav-contact" href="mailto:louiery@sincioco.com">Let’s Talk</a></nav>
   </div></header>
@@ -81,7 +81,10 @@
         <h1 id="collection-title">Bible Stories</h1>
         <p>Daily Inspiration from the Bible</p>
       </div>
-      <a class="channel" href="https://www.youtube.com/@SinStoriesPH" target="_blank" rel="noopener"><svg aria-hidden="true" width="23" height="17" viewBox="0 0 24 17"><rect width="24" height="17" rx="5" fill="#e60016"/><path d="M10 5v7l6-3.5Z" fill="white"/></svg>SinStoriesPH</a>
+      <a class="channel" aria-label="SinStoriesPH on YouTube" href="https://www.youtube.com/@SinStoriesPH" target="_blank" rel="noopener"><svg aria-hidden="true" width="23" height="17" viewBox="0 0 24 17"><rect width="24" height="17" rx="5" fill="#e60016"/><path d="M10 5v7l6-3.5Z" fill="white"/></svg>SinStoriesPH</a>
+      <button class="nav-toggle" type="button" popovertarget="site-menu" aria-label="Site navigation" hidden>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+      </button>
     </div>
     <section class="shorts" id="bible-stories" aria-labelledby="collection-title">
       <article class="short" aria-labelledby="they-took-him-home">

@@ -63,8 +63,42 @@ button { color:inherit; border:0; background:none; cursor:pointer; }
   .bible .board-head h1 { font-size:28px; }
   .bible .board-head p { font-size:13px; }
 }
+/* Bible Stories keeps the title and channel together above the phone poster. */
+.bible [popover] + main .board-head { flex-wrap:nowrap; gap:6px; padding-block:14px; }
+.bible [popover] + main h1 { font-size:clamp(28px,9.3vw,40px); }
+.bible [popover] + main .board-head p { font-size:clamp(13px,3.5vw,15px); line-height:1.45; }
+.bible [popover] + main .channel { margin-left:auto; flex:none; gap:6px; min-height:44px; }
+.nav-toggle { display:grid; place-items:center; flex:none; width:44px; height:44px; margin-right:-9px; border-radius:50%; }
+.nav-toggle .icon { width:26px; height:26px; stroke-width:2; }
+.nav-toggle:hover,.bible :popover-open + main .nav-toggle { background:var(--wash); }
+.bible .site-header:popover-open {
+  position:fixed;
+  inset:var(--menu-top) 10px auto auto;
+  margin:0;
+  width:min(280px,calc(100% - 20px));
+  max-height:calc(100dvh - var(--menu-top) - 10px);
+  overflow:auto;
+  padding:8px;
+  color:var(--ink);
+  background:white;
+  border:1px solid var(--line);
+  border-radius:18px;
+  box-shadow:0 12px 36px #10182829;
+}
+.bible [popover] .nav-shell { width:100%; padding:0; gap:6px; flex-direction:column; align-items:stretch; }
+.bible [popover] .brand { padding:12px; border-bottom:1px solid var(--line); }
+.bible [popover] .brand span,.bible [popover] .nav-separator { display:none; }
+.bible [popover] .primary-nav { display:flex; flex-direction:column; align-items:stretch; gap:2px; font-size:16px; }
+.bible [popover] .primary-nav a { display:flex; align-items:center; min-height:44px; padding:8px 12px; border-radius:10px; }
+.bible [popover] .primary-nav a:not(.nav-contact) { color:var(--ink); }
+.bible [popover] .primary-nav a:not(.nav-contact):hover { background:var(--wash); }
+.bible [popover] .primary-nav a[aria-current] { color:var(--blue); background:#edf5ff; box-shadow:none; font-weight:600; }
+.bible [popover] .nav-contact { position:static; justify-content:center; margin-top:4px; }
+@media (max-width:374px) {
+  .bible [popover] + main .board-head .channel { font-size:0; gap:0; width:44px; justify-content:center; }
+}
 @media (max-width:400px) {
-  .board-head .channel { font-size:0; gap:0; width:36px; justify-content:center; }
+  .board:not(.bible) .board-head .channel { font-size:0; gap:0; width:36px; justify-content:center; }
 }
 @media (max-width:600px) and (orientation:portrait) {
   .bible main.container { width:100%; }
