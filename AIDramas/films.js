@@ -29,6 +29,9 @@
     button.addEventListener('click', () => copy(link.href, 'YouTube link copied'));
     link.after(button);
   }
-  share.addEventListener('click', () => copy(page, 'Page link copied'));
+  share.addEventListener('click', () => {
+    const selected = document.querySelector('.collections [aria-selected="true"]');
+    copy(page + (selected?.hash || ''), 'Page link copied');
+  });
   share.hidden = false;
 })();

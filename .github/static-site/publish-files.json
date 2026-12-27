@@ -71,6 +71,11 @@
   },
   {
     "source": "main",
+    "path": "AIDramas/collection.js",
+    "deployed": "AIDramas/collection.js"
+  },
+  {
+    "source": "main",
     "path": "AIDramas/daniel.jpg",
     "deployed": "AIDramas/daniel.jpg"
   },
@@ -86,6 +91,16 @@
   },
   {
     "source": "main",
+    "path": "AIDramas/five-minutes-of-peace.html",
+    "deployed": "AIDramas/five-minutes-of-peace.html"
+  },
+  {
+    "source": "main",
+    "path": "AIDramas/five-minutes-of-peace.jpg",
+    "deployed": "AIDramas/five-minutes-of-peace.jpg"
+  },
+  {
+    "source": "main",
     "path": "AIDramas/in-his-handwriting.html",
     "deployed": "AIDramas/in-his-handwriting.html"
   },
@@ -96,13 +111,43 @@
   },
   {
     "source": "main",
+    "path": "AIDramas/let-them-come.jpg",
+    "deployed": "AIDramas/let-them-come.jpg"
+  },
+  {
+    "source": "main",
     "path": "AIDramas/mia.jpg",
     "deployed": "AIDramas/mia.jpg"
   },
   {
     "source": "main",
+    "path": "AIDramas/now-i-can-rest.jpg",
+    "deployed": "AIDramas/now-i-can-rest.jpg"
+  },
+  {
+    "source": "main",
     "path": "AIDramas/ramon.jpg",
     "deployed": "AIDramas/ramon.jpg"
+  },
+  {
+    "source": "main",
+    "path": "AIDramas/the-little-girl-who-woke-up.jpg",
+    "deployed": "AIDramas/the-little-girl-who-woke-up.jpg"
+  },
+  {
+    "source": "main",
+    "path": "AIDramas/the-other-side-of-the-fence.html",
+    "deployed": "AIDramas/the-other-side-of-the-fence.html"
+  },
+  {
+    "source": "main",
+    "path": "AIDramas/the-other-side-of-the-fence.jpg",
+    "deployed": "AIDramas/the-other-side-of-the-fence.jpg"
+  },
+  {
+    "source": "main",
+    "path": "AIDramas/they-took-him-home.jpg",
+    "deployed": "AIDramas/they-took-him-home.jpg"
   },
   {
     "source": "main",

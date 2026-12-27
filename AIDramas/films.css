@@ -17,10 +17,58 @@ button { color:inherit; border:0; background:none; cursor:pointer; }
 .share .icon,.back .icon,.read .icon { width:17px; height:17px; }
 .channel:hover,.read,.back:hover { color:var(--accent); }
 .read:hover,.back:hover { text-decoration:underline; }
+/* Two collections share the board, each with its own poster proportions. */
+.board [hidden],.board:has(#bible-stories:not([hidden])) .share { display:none; }
+.collection-bar,.collections { display:flex; align-items:center; justify-content:space-between; }
+.collection-bar { border-bottom:1px solid var(--rule); margin-bottom:26px; }
+.collections { gap:32px; }
+.collections a { padding-block:10px 13px; color:var(--soft); font-size:17px; font-weight:600; letter-spacing:-.015em; }
+.collections a:hover,.collections a[aria-selected="true"] { color:var(--accent); }
+.collections a[aria-selected="true"] { box-shadow:inset 0 -3px var(--accent); }
+.collection-format { color:var(--soft); font-size:14px; }
+.board main section { scroll-margin-top:80px; }
+.shorts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:32px 22px; padding-bottom:46px; }
+.short { display:flex; flex-direction:column; }
+.screen-reader { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.screen { aspect-ratio:9 / 16; border-radius:16px; background:#121313; }
+.screen iframe,.poster,.poster img { display:block; width:100%; height:100%; border:0; }
+.poster { position:relative; overflow:hidden; border-radius:inherit; color:white; }
+.poster::before,.poster::after { position:absolute; }
+.poster::before { content:""; left:14px; bottom:14px; width:38px; height:38px; border:1px solid #ffffff82; border-radius:50%; background:#17191d99; }
+.poster::after { content:""; left:30px; bottom:27px; border-left:11px solid; border-block:7px solid transparent; }
+.short p { margin:14px 0 5px; line-height:1.52; text-wrap:pretty; }
+.short .read { margin-top:auto; gap:5px; }
+@media (max-width:970px) {
+  .shorts { grid-template-columns:repeat(2,minmax(0,1fr)); max-width:680px; margin-inline:auto; gap:32px 26px; }
+}
+@media (max-width:540px) {
+  .collections { gap:22px; }
+  .collections a { font-size:16px; }
+  .collection-format { font-size:12px; }
+  .shorts { grid-template-columns:minmax(0,1fr); max-width:340px; }
+  .collection-bar { margin-bottom:20px; }
+}
+@media (max-width:410px) {
+  .collections { gap:15px; }
+  .collections a { font-size:15px; }
+  .collection-format { display:none; }
+}
+
 .shelf { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:38px; padding-bottom:52px; }
-.film h2 a { display:block; overflow:hidden; border-radius:17px; background:#1b2124; }
-.film img { width:100%; aspect-ratio:16 / 9; object-fit:cover; transition:transform .35s; }
-.film h2 a:hover img { transform:scale(1.025); }
+.film .screen { aspect-ratio:16 / 9; container-type:inline-size; }
+.film .screen:has(iframe) { min-height:200px; }
+.film .screen iframe { min-height:200px; }
+.film .poster::before { z-index:1; inset:14px 14px auto auto; }
+.film .poster::after { z-index:1; inset:27px 27px auto auto; }
+.film .poster { background:#091919; }
+.film .poster img { object-fit:cover; transition:transform .35s; }
+.film .gate-cover img { width:55%; object-position:center top; }
+.gate-title { position:absolute; inset:0 0 0 45%; display:flex; flex-direction:column; justify-content:center; align-items:center; padding-left:6%; background:linear-gradient(90deg,transparent,#091919 19%); text-align:center; text-transform:uppercase; font:5.5cqw/1.12 Impact,"Arial Narrow",sans-serif; letter-spacing:.01em; }
+.gate-title em { color:#ffda91; font:italic 4.3cqw/1.35 Georgia,serif; text-transform:none; }
+.gate-title strong { color:#ffda91; font:inherit; font-size:12cqw; letter-spacing:.03em; }
+@media (prefers-reduced-motion:no-preference) {
+  .film .poster:hover img { transform:scale(1.025); }
+}
 .film p { margin:17px 0 0; line-height:1.57; font-size:17px; min-height:3.14em; }
 .film .read { margin-bottom:10px; }
 
@@ -66,6 +114,31 @@ details[open] { padding-bottom:14px; }
 .more strong { display:block; font-size:20px; color:var(--accent); }
 .more a:hover strong { text-decoration:underline; }
 .more .icon { margin-left:auto; }
+
+/* Original films with commentary in the same upload. */
+.release { --page:#181815; --accent:#ffda96; --rule:#ffffff35; --soft:#d2c8ba; --wash:#ffffff0e; background:var(--page); }
+.fence { --page:#0b1e1b; --accent:#ffd984; --soft:#b8cec7; }
+.release main { color:#fff9ed; padding-top:18px; }
+.release .site-footer,.release .site-footer a { color:var(--soft); }
+.release-intro { display:grid; grid-template-columns:1.15fr 1fr; gap:6%; align-items:center; padding-block:26px 48px; border-bottom:1px solid var(--rule); }
+.release-intro h1 { font-size:2rem; }
+.release-intro img { width:100%; border-radius:14px; }
+.release-intro a { display:flex; }
+.release-copy blockquote { font:normal clamp(32px,3.5vw,52px)/1.08 Georgia,serif; color:var(--accent); text-wrap:balance; letter-spacing:-.035em; margin:0 0 22px; }
+.release .synopsis { font-size:17px; }
+.release .viewing { align-items:start; }
+.release .viewing h2 { font-family:Georgia,serif; }
+.fence .release-intro { grid-template-columns:38% 1fr; }
+.fence .release-intro img { max-height:540px; width:auto; margin-inline:auto; }
+.fence .release-intro h1 a { width:fit-content; margin-inline:auto; }
+.peace .more img { width:56px; }
+@media (max-width:820px) {
+  .release-intro,.fence .release-intro { grid-template-columns:1fr; gap:26px; padding-block:16px 30px; }
+  .release main .container { max-width:600px; }
+  .release .synopsis { max-width:none; }
+  .release-copy blockquote { margin-bottom:14px; }
+  .fence .release-intro img { max-height:48vh; }
+}
 
 /* Two Beats Early — the studio after dark. */
 .record { --page:#08171c; --accent:#ffda90; --rule:#ffffff35; --soft:#a9bfc3; --wash:#ffffff0e; background:var(--page); }
@@ -143,7 +216,7 @@ details[open] { padding-bottom:14px; }
   .board-tools { gap:8px; }
   .share { padding-inline:12px; }
   .board-head p { font-size:16px; line-height:1.45; }
-  .film h2 a { border-radius:12px; }
+  .film .screen { border-radius:12px; }
   .board .edition,.edition { gap:10px; padding-inline:2px; min-height:54px; }
   .format { font-size:13px; margin-left:1px; }
   .copy { width:40px; }

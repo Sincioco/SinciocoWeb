@@ -77,11 +77,15 @@ retiring only the old reader shell after old tabs close normally.
 - `Index.html`, `Resume/`, and `Military/` contain the main personal-site pages.
 - `CSS/site.css` owns the shared design, header, navigation, and footer.
 - `Images/` and page-specific image folders hold local artwork and photographs.
-- [AI Dramas](https://sincioco.com/AIDramas/) is the visual board. Each film
-  has a separate HTML page with English and Tagalog summaries. Keep the YouTube
-  links on the board and the corresponding film page in sync. The artwork is
-  local. Videos play on YouTube. `AIDramas/films.css` styles the collection,
-  studio and diary. `AIDramas/films.js` adds copy buttons to the static links.
+- [AI Dramas](https://sincioco.com/AIDramas/) opens with Bible Stories. The
+  [Original Stories](https://sincioco.com/AIDramas/#original-stories) tab links
+  to the four film pages with English and Tagalog summaries. Keep the board's
+  film and commentary links in sync with the story pages. Use the public
+  SinStoriesPH listings to confirm releases before adding a local cover.
+  `AIDramas/collection.js` manages the tabs and the single on-demand YouTube
+  player. Hover previews are muted. Taps and clicks request sound, and direct
+  YouTube links remain available. `films.css` styles the board and story
+  pages. `films.js` handles copying links to videos, stories and tabs.
 - `AgenticAI/` contains the Agentic AI Projects sub-site, six repository README
   snapshots, their local pictures, and its generation/validation scripts.
 - `smile2/` contains the SMILE 2.0 learning site, content, source examples, and
@@ -91,7 +95,7 @@ retiring only the old reader shell after old tabs close normally.
   breadcrumbs for both generated sub-sites. Parent-page metadata stays in its HTML.
 - `tools/Check-SEO.ps1` validates metadata and indexability across sitemap routes.
 - `tools/Update-AssetVersions.ps1` owns content-derived local asset URLs in the
-  24 sitemap HTML pages; both sub-site builders run it after generation.
+  26 sitemap HTML pages; both sub-site builders run it after generation.
 - `Web.config` owns HTTP cache policy; `tools/Test-AssetCaching.ps1` covers the
   reported stale-asset bug and optional served-header/conditional-response checks.
 
