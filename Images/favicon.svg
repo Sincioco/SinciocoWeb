@@ -1,1 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#17191d"/><path d="M17 17h7v30h17v7H17z" fill="white"/><circle cx="46" cy="21" r="6" fill="#69b2ff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <title>Sincioco</title>
+  <defs>
+    <radialGradient id="blue">
+      <stop stop-color="#12326a"/>
+      <stop offset="1" stop-color="#031338"/>
+    </radialGradient>
+    <linearGradient id="red" x2="0" y2="1">
+      <stop stop-color="#ff2941"/>
+      <stop offset="1" stop-color="#ef001f"/>
+    </linearGradient>
+  </defs>
+  <circle cx="8" cy="8" r="8" fill="url(#blue)"/>
+  <path fill="url(#red)" d="M13.55 3.55H5.85C3.95 3.55 2.65 4.65 2.65 6.3S3.95 9.08 5.85 9.08H10.08C11.35 9.08 11.35 10.28 10.08 10.28H3.83L2.45 12.45H10.08C12.1 12.45 13.35 11.36 13.35 9.65S12.1 6.92 10.08 6.92H5.85C4.65 6.92 4.65 5.72 5.85 5.72H12.17Z"/>
+  <path fill="none" stroke="#fff" stroke-width=".46" d="M12.17 4.64H5.85C4.49 4.64 3.8 5.26 3.8 6.3S4.49 8 5.85 8H10.08C11.55 8 12.2 8.64 12.2 9.65S11.55 11.36 10.08 11.36H3.83"/>
+</svg>
