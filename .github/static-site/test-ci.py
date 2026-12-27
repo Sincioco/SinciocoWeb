@@ -104,7 +104,7 @@ class PublicationContractTests(unittest.TestCase):
 
     def test_exact_reviewed_main_only_allowlist(self):
         entries=json.loads((ROOT/'publish-files.json').read_text(encoding='utf-8-sig'))
-        self.assertEqual(len(entries),379)
+        self.assertEqual(len(entries),380)
         self.assertTrue(all(entry['source']=='main' for entry in entries))
         paths=[public_relative(entry['deployed']).as_posix() for entry in entries]
         self.assertEqual(len({p.casefold() for p in paths}),len(paths))
@@ -120,6 +120,7 @@ class PublicationContractTests(unittest.TestCase):
                           'AIDramas/in-his-handwriting.html','AIDramas/two-beats-early.html',
                           'AIDramas/in-his-handwriting.jpg','AIDramas/two-beats-early.jpg',
                           'AIDramas/daniel.jpg','AIDramas/mia.jpg','AIDramas/ramon.jpg'})
+        self.assertEqual({p for p in paths if p.startswith('BibleStories/')}, {'BibleStories/index.html'})
         self.assertEqual({p for p in paths if p.startswith('BookOne/')},
                          {'BookOne/index.html','BookOne/sw.js','BookOne/retire-legacy-workers.js'})
         self.assertFalse(any(p.startswith('SinStar/') or p.casefold().startswith('sinstar/bookone/') for p in paths))
@@ -148,6 +149,14 @@ class PublicationContractTests(unittest.TestCase):
         self.assertEqual(tags.get('og:image:width'), '1080')
         self.assertEqual(tags.get('og:image:height'), '1920')
         self.assertLess(poster.stat().st_size, (folder / 'let-them-come.jpg').stat().st_size)
+
+    def test_bible_stories_share_destination(self):
+        page = (ROOT.parents[1] / 'BibleStories/index.html').read_text(encoding='utf-8-sig')
+        tags = dict(re.findall(r'<meta property="(og:[^"]+)" content="([^"]+)">', page))
+        self.assertEqual(tags['og:url'], 'https://sincioco.com/BibleStories/')
+        self.assertEqual(tags['og:image'], 'https://sincioco.com/AIDramas/let-them-come-share.jpg')
+        self.assertIn('<meta http-equiv="refresh" content="0;url=/AIDramas/">', page)
+        self.assertIn('<a href="/AIDramas/">', page)
 
     def test_native_auto_preserves_final_canonical_contract(self):
         config=json.loads((ROOT/'site-config/staticwebapp.config.json').read_text(encoding='utf-8-sig'))

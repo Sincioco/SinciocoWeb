@@ -166,6 +166,11 @@
   },
   {
     "source": "main",
+    "path": "BibleStories/index.html",
+    "deployed": "BibleStories/index.html"
+  },
+  {
+    "source": "main",
     "path": "CSS/site.css",
     "deployed": "CSS/site.css"
   },
