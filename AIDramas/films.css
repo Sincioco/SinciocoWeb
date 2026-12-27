@@ -46,9 +46,6 @@ button { color:inherit; border:0; background:none; cursor:pointer; }
 .poster::before { content:""; left:14px; bottom:14px; width:38px; height:38px; border:1px solid #ffffff82; border-radius:50%; background:#17191d99; }
 .poster::after { content:""; left:30px; bottom:27px; border-left:11px solid; border-block:7px solid transparent; }
 .short p { margin:16px 0 5px; font-size:clamp(16px,1vw,18px); line-height:1.52; text-wrap:pretty; }
-.short-links { display:flex; justify-content:space-between; align-items:center; margin-top:auto; }
-.short-links .read { gap:5px; }
-.short-links .copy { margin-right:-6px; }
 @media (max-width:600px) {
   .bible .board-head { gap:6px; }
   .board-head { margin-bottom:20px; }
@@ -102,7 +99,7 @@ button { color:inherit; border:0; background:none; cursor:pointer; }
 }
 @media (max-width:600px) and (orientation:portrait) {
   .bible main.container { width:100%; }
-  .bible .board-head,.short p,.short-links { padding-inline:16px; }
+  .bible .board-head,.short p { padding-inline:16px; }
   .shorts { grid-template-columns:minmax(0,1fr); }
   .short,.short .screen { width:100%; }
   .short .screen { border-radius:0; }

@@ -2,7 +2,8 @@
 (() => {
   'use strict';
   // Keep links shared before the collections were separated working.
-  if (document.getElementById('original-stories')) {
+  const originals = document.getElementById('original-stories');
+  if (originals) {
     function openBibleStories() {
       if (location.hash === '#bible-stories' || new URLSearchParams(location.search).get('share') === 'let-them-come') {
         location.replace('../BibleStories/');
@@ -43,6 +44,9 @@
     measure();
   }
 
+  // Bible Stories uses direct YouTube links. Only original films play inline.
+  if (!originals || !/^https?:$/.test(location.protocol)) return;
+
   let player;
   let hoverTimer;
 
@@ -57,7 +61,6 @@
   }
 
   // Load just one player, on demand. A click or tap keeps it open with controls.
-  if (!/^https?:$/.test(location.protocol)) return;
   const hover = matchMedia('(any-hover: hover) and (prefers-reduced-motion: no-preference)');
   const visibility = new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -80,16 +83,9 @@
     poster.after(player);
     visibility.observe(player);
     if (!preview && keyboard) player.focus({ preventScroll: true });
-    if (!preview && poster.closest('.short') &&
-        getComputedStyle(document.querySelector('.site-header')).position === 'static') {
-      const box = player.getBoundingClientRect();
-      // Center the player, keeping its bottom controls visible on shorter phones.
-      const space = innerHeight - box.height;
-      window.scrollBy({ top:box.top - Math.min(space, space / 2), behavior:'instant' });
-    }
   }
 
-  for (const screen of document.querySelectorAll('.screen')) {
+  for (const screen of originals.querySelectorAll('.screen')) {
     const poster = screen.querySelector('.poster');
     screen.addEventListener('pointerenter', event => {
       if (event.pointerType !== 'mouse' || !hover.matches || player) return;

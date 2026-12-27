@@ -79,16 +79,16 @@ retiring only the old reader shell after old tabs close normally.
 - `Images/` and page-specific image folders hold local artwork and photographs.
 - [Bible Stories](https://sincioco.com/BibleStories/) lists public English
   Shorts, newest first. Keep the Let Them Come poster as the shared preview.
-  The grid fits intact vertical posters and hover players to the available
-  height. On portrait phones they span the full screen width. Each synopsis
-  has a direct YouTube link and a copy icon.
+  Each card has a portrait poster and a synopsis. The poster opens the exact
+  Short on YouTube for likes and comments. Keep posters full width on portrait
+  phones and skip inline playback, hover previews and extra action links.
 - [AI Dramas](https://sincioco.com/AIDramas/) contains the original films,
   their English and Tagalog editions, and commentary. Keep the film pages
   and the collection in sync. Confirm releases on SinStoriesPH before adding
   local covers. Videos stay on YouTube. Use one local cover per new release.
-  Both collections share the existing artwork and player assets in
-  `AIDramas/`. The script `collection.js` handles playback and old Bible
-  Stories links. Hover previews are muted. Taps and clicks request sound.
+  Both collections share artwork in `AIDramas/`. The script `collection.js`
+  handles the Bible Stories grid, mobile menu and legacy links. Only AI Dramas
+  plays inline, with muted hover previews and sound on clicks and taps.
   The file `films.css` styles both collections and the original film pages.
   The script `films.js` copies YouTube links and original film page URLs.
 - `AgenticAI/` contains the Agentic AI Projects sub-site, six repository README

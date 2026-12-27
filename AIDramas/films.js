@@ -14,7 +14,7 @@
     }
   }
 
-  for (const link of document.querySelectorAll('.edition, .short-links a')) {
+  for (const link of document.querySelectorAll('.edition')) {
     const heading = link.closest('article')?.querySelector('h2') ?? document.querySelector('h1');
     const title = heading.querySelector('img')?.alt || heading.textContent.trim();
     const edition = link.querySelector('span')?.textContent;
