@@ -16,10 +16,11 @@
     }
   }
 
-  for (const link of document.querySelectorAll('.edition')) {
-    const title = link.closest('article')?.querySelector('h2 img').alt
-      ?? document.querySelector('h1').textContent;
-    const label = 'Copy YouTube link for ' + title + ' · ' + link.querySelector('span').textContent;
+  for (const link of document.querySelectorAll('.edition, .short-links a')) {
+    const heading = link.closest('article')?.querySelector('h2') ?? document.querySelector('h1');
+    const title = heading.querySelector('img')?.alt || heading.textContent.trim();
+    const edition = link.querySelector('span')?.textContent;
+    const label = 'Copy YouTube link for ' + title + (edition ? ' · ' + edition : '');
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'copy';
@@ -31,7 +32,8 @@
   }
   share.addEventListener('click', () => {
     const selected = document.querySelector('.collections [aria-selected="true"]');
-    copy(page + (selected?.hash || ''), 'Page link copied');
+    const tab = selected?.hash === location.hash ? location.hash : '';
+    copy(page + tab, 'Page link copied');
   });
   share.hidden = false;
 })();
