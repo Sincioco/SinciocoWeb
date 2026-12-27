@@ -104,7 +104,7 @@ class PublicationContractTests(unittest.TestCase):
 
     def test_exact_reviewed_main_only_allowlist(self):
         entries=json.loads((ROOT/'publish-files.json').read_text(encoding='utf-8-sig'))
-        self.assertEqual(len(entries),378)
+        self.assertEqual(len(entries),379)
         self.assertTrue(all(entry['source']=='main' for entry in entries))
         paths=[public_relative(entry['deployed']).as_posix() for entry in entries]
         self.assertEqual(len({p.casefold() for p in paths}),len(paths))
@@ -113,6 +113,7 @@ class PublicationContractTests(unittest.TestCase):
                          {'AIDramas/index.html','AIDramas/films.css','AIDramas/films.js',
                           'AIDramas/collection.js','AIDramas/five-minutes-of-peace.html',
                           'AIDramas/five-minutes-of-peace.jpg','AIDramas/let-them-come.jpg',
+                          'AIDramas/let-them-come-share.jpg',
                           'AIDramas/now-i-can-rest.jpg','AIDramas/the-little-girl-who-woke-up.jpg',
                           'AIDramas/the-other-side-of-the-fence.html','AIDramas/the-other-side-of-the-fence.jpg',
                           'AIDramas/they-took-him-home.jpg',
@@ -134,6 +135,19 @@ class PublicationContractTests(unittest.TestCase):
                                   'deployed':f'Resume/Louiery Sincioco.{extension}'}
                                  for extension in ('docx','pdf')])
         self.assertEqual(json.loads((ROOT/'sources.json').read_text()),{'main':'../..'})
+
+    def test_ai_dramas_early_share_image(self):
+        # Keep the poster readable even when a client only takes a short HTML prefix.
+        folder = ROOT.parents[1] / 'AIDramas'
+        prefix = (folder / 'Index.html').read_bytes()[:1024].decode('utf-8', errors='ignore')
+        tags = dict(re.findall(r'<meta property="(og:[^"]+)" content="([^"]+)">', prefix))
+        poster = folder / 'let-them-come-share.jpg'
+        self.assertEqual(tags.get('og:image'), 'https://sincioco.com/AIDramas/' + poster.name)
+        self.assertTrue(tags.get('og:title') and tags.get('og:description'))
+        self.assertEqual(tags.get('og:image:type'), 'image/jpeg')
+        self.assertEqual(tags.get('og:image:width'), '1080')
+        self.assertEqual(tags.get('og:image:height'), '1920')
+        self.assertLess(poster.stat().st_size, (folder / 'let-them-come.jpg').stat().st_size)
 
     def test_native_auto_preserves_final_canonical_contract(self):
         config=json.loads((ROOT/'site-config/staticwebapp.config.json').read_text(encoding='utf-8-sig'))

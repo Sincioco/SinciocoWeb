@@ -111,6 +111,11 @@
   },
   {
     "source": "main",
+    "path": "AIDramas/let-them-come-share.jpg",
+    "deployed": "AIDramas/let-them-come-share.jpg"
+  },
+  {
+    "source": "main",
     "path": "AIDramas/let-them-come.jpg",
     "deployed": "AIDramas/let-them-come.jpg"
   },
