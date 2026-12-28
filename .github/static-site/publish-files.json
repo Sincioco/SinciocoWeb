@@ -71,6 +71,11 @@
   },
   {
     "source": "main",
+    "path": "AIDramas/a-way-through.jpg",
+    "deployed": "AIDramas/a-way-through.jpg"
+  },
+  {
+    "source": "main",
     "path": "AIDramas/collection.js",
     "deployed": "AIDramas/collection.js"
   },
