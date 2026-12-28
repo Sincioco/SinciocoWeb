@@ -81,6 +81,11 @@
   },
   {
     "source": "main",
+    "path": "AIDramas/beyond-the-palace.jpg",
+    "deployed": "AIDramas/beyond-the-palace.jpg"
+  },
+  {
+    "source": "main",
     "path": "AIDramas/collection.js",
     "deployed": "AIDramas/collection.js"
   },
