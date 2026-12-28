@@ -71,6 +71,11 @@
   },
   {
     "source": "main",
+    "path": "AIDramas/a-boys-lunch.jpg",
+    "deployed": "AIDramas/a-boys-lunch.jpg"
+  },
+  {
+    "source": "main",
     "path": "AIDramas/a-way-through.jpg",
     "deployed": "AIDramas/a-way-through.jpg"
   },
