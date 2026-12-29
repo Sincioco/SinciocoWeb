@@ -78,7 +78,12 @@ retiring only the old reader shell after old tabs close normally.
 - `CSS/site.css` owns the shared design, header, navigation, and footer.
 - `Images/` and page-specific image folders hold local artwork and photographs.
 - [Bible Stories](https://sincioco.com/BibleStories/) lists public English
-  Shorts, newest first. Keep the Let Them Come poster as the shared preview.
+  Shorts by total YouTube views, highest first. On each refresh, use each
+  Short’s video ID to look up its current view count. Preserve ties and keep a story in
+  place if its count is unavailable. Append new Shorts at the bottom and rank
+  them from the next refresh. Match the JSON-LD `hasPart` order to the cards
+  and load the first two covers eagerly. Keep the YouTube playlist newest first.
+  Keep the Let Them Come poster as the shared preview.
   Each card has a portrait poster and a synopsis. The poster opens the exact
   Short on YouTube for likes and comments. Keep posters full width on portrait
   phones and skip inline playback, hover previews and extra action links.
