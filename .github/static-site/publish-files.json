@@ -156,6 +156,16 @@
   },
   {
     "source": "main",
+    "path": "AIDramas/special-delivery-for-jeryce.html",
+    "deployed": "AIDramas/special-delivery-for-jeryce.html"
+  },
+  {
+    "source": "main",
+    "path": "AIDramas/special-delivery-for-jeryce.jpg",
+    "deployed": "AIDramas/special-delivery-for-jeryce.jpg"
+  },
+  {
+    "source": "main",
     "path": "AIDramas/the-little-girl-who-woke-up.jpg",
     "deployed": "AIDramas/the-little-girl-who-woke-up.jpg"
   },
@@ -183,6 +193,11 @@
     "source": "main",
     "path": "AIDramas/two-beats-early.jpg",
     "deployed": "AIDramas/two-beats-early.jpg"
+  },
+  {
+    "source": "main",
+    "path": "AIDramas/what-mary-kept.jpg",
+    "deployed": "AIDramas/what-mary-kept.jpg"
   },
   {
     "source": "main",
