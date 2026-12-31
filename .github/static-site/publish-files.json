@@ -81,6 +81,11 @@
   },
   {
     "source": "main",
+    "path": "AIDramas/another-way-home.jpg",
+    "deployed": "AIDramas/another-way-home.jpg"
+  },
+  {
+    "source": "main",
     "path": "AIDramas/beyond-the-palace.jpg",
     "deployed": "AIDramas/beyond-the-palace.jpg"
   },
