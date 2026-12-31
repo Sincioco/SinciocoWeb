@@ -76,6 +76,11 @@
   },
   {
     "source": "main",
+    "path": "AIDramas/a-new-hope.jpg",
+    "deployed": "AIDramas/a-new-hope.jpg"
+  },
+  {
+    "source": "main",
     "path": "AIDramas/a-way-through.jpg",
     "deployed": "AIDramas/a-way-through.jpg"
   },

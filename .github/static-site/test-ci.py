@@ -104,14 +104,15 @@ class PublicationContractTests(unittest.TestCase):
 
     def test_exact_reviewed_main_only_allowlist(self):
         entries=json.loads((ROOT/'publish-files.json').read_text(encoding='utf-8-sig'))
-        self.assertEqual(len(entries),388)
+        self.assertEqual(len(entries),389)
         self.assertTrue(all(entry['source']=='main' for entry in entries))
         paths=[public_relative(entry['deployed']).as_posix() for entry in entries]
         self.assertEqual(len({p.casefold() for p in paths}),len(paths))
         self.assertNotIn('sitemap-sinstar.xml',paths)
         self.assertEqual({p for p in paths if p.startswith('AIDramas/')},
                          {'AIDramas/index.html','AIDramas/films.css','AIDramas/films.js',
-                          'AIDramas/a-boys-lunch.jpg','AIDramas/a-way-through.jpg',
+                          'AIDramas/a-boys-lunch.jpg','AIDramas/a-new-hope.jpg',
+                          'AIDramas/a-way-through.jpg',
                           'AIDramas/another-way-home.jpg','AIDramas/beyond-the-palace.jpg',
                           'AIDramas/collection.js','AIDramas/five-minutes-of-peace.html',
                           'AIDramas/five-minutes-of-peace.jpg','AIDramas/let-them-come.jpg',
