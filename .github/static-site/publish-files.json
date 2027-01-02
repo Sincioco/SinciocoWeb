@@ -176,6 +176,11 @@
   },
   {
     "source": "main",
+    "path": "AIDramas/the-children-of-bethlehem.jpg",
+    "deployed": "AIDramas/the-children-of-bethlehem.jpg"
+  },
+  {
+    "source": "main",
     "path": "AIDramas/the-little-girl-who-woke-up.jpg",
     "deployed": "AIDramas/the-little-girl-who-woke-up.jpg"
   },

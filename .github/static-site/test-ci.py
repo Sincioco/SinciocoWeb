@@ -104,7 +104,7 @@ class PublicationContractTests(unittest.TestCase):
 
     def test_exact_reviewed_main_only_allowlist(self):
         entries=json.loads((ROOT/'publish-files.json').read_text(encoding='utf-8-sig'))
-        self.assertEqual(len(entries),389)
+        self.assertEqual(len(entries),390)
         self.assertTrue(all(entry['source']=='main' for entry in entries))
         paths=[public_relative(entry['deployed']).as_posix() for entry in entries]
         self.assertEqual(len({p.casefold() for p in paths}),len(paths))
@@ -117,6 +117,7 @@ class PublicationContractTests(unittest.TestCase):
                           'AIDramas/collection.js','AIDramas/five-minutes-of-peace.html',
                           'AIDramas/five-minutes-of-peace.jpg','AIDramas/let-them-come.jpg',
                           'AIDramas/let-them-come-share.jpg',
+                          'AIDramas/the-children-of-bethlehem.jpg',
                           'AIDramas/now-i-can-rest.jpg','AIDramas/the-little-girl-who-woke-up.jpg',
                           'AIDramas/the-other-side-of-the-fence.html','AIDramas/the-other-side-of-the-fence.jpg',
                           'AIDramas/six-stone-jars.jpg','AIDramas/they-took-him-home.jpg',
